@@ -203,6 +203,7 @@ h1 {
   max-width: 920px;
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 
 .hero-grid {
@@ -311,6 +312,7 @@ li {
   font-size: 17px;
   color: var(--muted);
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .projects {
@@ -321,6 +323,7 @@ li {
 
 .project {
   padding: 34px;
+  min-width: 0;
 }
 
 .project-header {
@@ -328,6 +331,13 @@ li {
   grid-template-columns: 1.45fr 0.55fr;
   gap: 20px;
   align-items: start;
+}
+
+.project-header > *,
+.project-grid > *,
+.links > *,
+.grid-two > * {
+  min-width: 0;
 }
 
 .project h3 {
@@ -386,6 +396,7 @@ li {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: rgba(255, 255, 255, 0.72);
+  min-width: 0;
 }
 
 .media-card img,
@@ -428,6 +439,7 @@ ul {
   padding: 20px;
   background: rgba(255, 255, 255, 0.68);
   transition: transform 180ms ease, border-color 180ms ease;
+  overflow-wrap: anywhere;
 }
 
 .reveal {
@@ -504,8 +516,77 @@ ul {
 }
 
 @media (max-width: 920px) {
+  .page {
+    width: min(100% - 16px, 1320px);
+    margin: 8px auto 28px;
+  }
+
   .hero {
     padding: 28px;
+  }
+
+  .panel,
+  .project {
+    padding: 22px;
+  }
+
+  .project {
+    overflow: hidden;
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+
+  .project h3 {
+    font-size: clamp(32px, 7.5vw, 42px);
+  }
+
+  .fact span,
+  .mini-card span,
+  .project p,
+  li,
+  .small {
+    font-size: 15px;
+  }
+
+  .link-card,
+  .project aside,
+  .callout,
+  .media-caption {
+    padding: 16px;
+  }
+
+  .links,
+  .grid-two,
+  .media-grid {
+    gap: 12px;
+  }
+
+  .project-grid {
+    margin-top: 18px;
+    margin-left: -22px;
+    margin-right: -22px;
+  }
+
+  .media-grid {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .media-card {
+    margin: 0;
+    border: 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .tag {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .hero-orbits {
@@ -528,6 +609,60 @@ ul {
 
   .facts {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 22px 18px;
+  }
+
+  .panel,
+  .project {
+    padding: 18px;
+  }
+
+  .project {
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    gap: 12px;
+  }
+
+  .media-grid {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .project-header,
+  .media-grid,
+  .links,
+  .grid-two {
+    gap: 14px;
+  }
+
+  .project h3 {
+    font-size: 30px;
+  }
+
+  .eyebrow,
+  .fact strong,
+  .mini-card strong,
+  .kicker {
+    font-size: 11px;
+  }
+
+  .hero-orbits {
+    right: -56px;
+    bottom: -56px;
+    width: 220px;
+    height: 220px;
+    opacity: 0.6;
+  }
+
+  .orbit-core {
+    inset: 120px;
   }
 }
 
