@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sebastian Favaron - Frontend Portfolio</title>
+    <meta
+      name="description"
+      content="Selected work by Sebastian Favaron for Staff/Senior Frontend Engineer roles."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f1e8;
+        --paper: #fffdf8;
+        --ink: #1e1d19;
+        --muted: #5f5a52;
+        --line: #d9cebb;
+        --accent: #1f5c4d;
+        --accent-soft: #dceee7;
+        --warm: #a2582b;
+        --shadow: 0 18px 50px rgba(43, 37, 24, 0.08);
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(162, 88, 43, 0.12), transparent 28%),
+          radial-gradient(circle at top right, rgba(31, 92, 77, 0.12), transparent 24%),
+          linear-gradient(180deg, #f8f3ea 0%, #f2eee4 100%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible,
+      video:focus-visible {
+        outline: 3px solid rgba(31, 92, 77, 0.42);
+        outline-offset: 4px;
+      }
+
+      .page {
+        width: min(1320px, calc(100% - 28px));
+        margin: 18px auto 48px;
+      }
+
+      .hero,
+      .panel,
+      .project,
+      .footer-card {
+        background: rgba(255, 253, 248, 0.92);
+        border: 1px solid rgba(217, 206, 187, 0.9);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding: 42px;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 16% 18%, rgba(31, 92, 77, 0.08), transparent 24%),
+          radial-gradient(circle at 82% 24%, rgba(162, 88, 43, 0.12), transparent 22%),
+          linear-gradient(135deg, rgba(255,255,255,0.34), rgba(255,255,255,0));
+        pointer-events: none;
+        z-index: -2;
+      }
+
+      .hero-orbits {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        width: 420px;
+        height: 420px;
+        pointer-events: none;
+        opacity: 0.9;
+        z-index: -1;
+      }
+
+      .orbit {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        opacity: 0.78;
+        transform-origin: 50% 50%;
+        animation: orbit-spin 28s linear infinite;
+        --orbit-accent: rgba(31, 92, 77, 0.9);
+        --orbit-glow: rgba(31, 92, 77, 0.14);
+      }
+
+      .orbit::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1px solid rgba(31, 92, 77, 0.08);
+        border-top-color: rgba(31, 92, 77, 0.52);
+        border-right-color: rgba(31, 92, 77, 0.28);
+      }
+
+      .orbit::before {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+      }
+
+      .orbit::before {
+        top: -6px;
+        left: 50%;
+        width: 12px;
+        height: 12px;
+        margin-left: -6px;
+        background: var(--orbit-accent);
+        box-shadow: 0 0 0 9px var(--orbit-glow), 0 0 18px rgba(31, 92, 77, 0.18);
+        z-index: 2;
+      }
+
+      .orbit-2 {
+        inset: 42px;
+        --orbit-accent: rgba(162, 88, 43, 0.92);
+        --orbit-glow: rgba(162, 88, 43, 0.12);
+        animation-duration: 22s;
+        animation-direction: reverse;
+      }
+
+      .orbit-2::after {
+        border-color: rgba(31, 92, 77, 0.08);
+        border-top-color: rgba(162, 88, 43, 0.58);
+        border-left-color: rgba(162, 88, 43, 0.24);
+        border-style: dashed;
+        border-width: 1px;
+      }
+
+      .orbit-3 {
+        inset: 94px;
+        --orbit-accent: rgba(111, 157, 143, 0.95);
+        --orbit-glow: rgba(111, 157, 143, 0.14);
+        animation-duration: 16s;
+      }
+
+      .orbit-3::after {
+        border-color: rgba(162, 88, 43, 0.08);
+        border-bottom-color: rgba(111, 157, 143, 0.52);
+        border-right-color: rgba(111, 157, 143, 0.22);
+      }
+
+      .orbit-core {
+        position: absolute;
+        inset: 142px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, rgba(255,255,255,0.92), rgba(244, 236, 222, 0.8));
+        border: 1px solid rgba(217, 206, 187, 0.8);
+        box-shadow: 0 20px 45px rgba(43, 37, 24, 0.08);
+      }
+
+      .orbit-core span {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Fraunces", serif;
+        line-height: 0.98;
+      }
+
+      h1 {
+        margin-top: 18px;
+        font-size: clamp(48px, 7vw, 88px);
+        max-width: 920px;
+      }
+
+      .hero-copy {
+        max-width: 920px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 28px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .lead {
+        margin: 0;
+        font-size: 21px;
+        line-height: 1.62;
+        color: var(--muted);
+        max-width: 860px;
+      }
+
+      .facts,
+      .scorecard,
+      .links,
+      .bullets,
+      .impact-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .facts {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .fact,
+      .mini-card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.65);
+        transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+      }
+
+      .fact:hover,
+      .mini-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(31, 92, 77, 0.28);
+        box-shadow: 0 14px 32px rgba(43, 37, 24, 0.08);
+      }
+
+      .fact strong,
+      .mini-card strong,
+      .label,
+      .kicker {
+        display: block;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--warm);
+        margin-bottom: 8px;
+      }
+
+      .fact span,
+      .mini-card span {
+        font-size: 17px;
+        line-height: 1.5;
+      }
+
+      .grid-two {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .panel {
+        padding: 34px;
+        margin-top: 18px;
+      }
+
+      .panel h2 {
+        font-size: 38px;
+        margin-bottom: 20px;
+      }
+
+      .scorecard {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .score {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(248,243,234,0.92));
+      }
+
+      .score .value {
+        display: block;
+        font-family: "Fraunces", serif;
+        font-size: 42px;
+        margin-bottom: 8px;
+      }
+
+      .score p,
+      .project p,
+      li {
+        margin: 0;
+        font-size: 17px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .projects {
+        display: grid;
+        gap: 22px;
+        margin-top: 22px;
+      }
+
+      .project {
+        padding: 34px;
+      }
+
+      .project-header {
+        display: grid;
+        grid-template-columns: 1.45fr 0.55fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .project h3 {
+        font-size: 42px;
+        margin-bottom: 12px;
+        margin-top: 14px;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .tag {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 7px 11px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        background: rgba(220, 238, 231, 0.5);
+        transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+      }
+
+      .tag:hover {
+        transform: translateY(-1px);
+        border-color: rgba(31, 92, 77, 0.22);
+        background: rgba(220, 238, 231, 0.9);
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 24px;
+      }
+
+      .project aside,
+      .callout {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        background: rgba(250, 247, 240, 0.85);
+      }
+
+      .media-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .media-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .media-card img,
+      .media-card video {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        display: block;
+        object-fit: cover;
+        transition: filter 320ms ease;
+      }
+
+      .media-caption {
+        padding: 18px 18px 20px;
+      }
+
+      .media-caption strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 18px;
+      }
+
+      .kicker {
+        margin-bottom: 10px;
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+
+      .links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 18px;
+      }
+
+      .link-card {
+        display: block;
+        text-decoration: none;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.68);
+        transition: transform 180ms ease, border-color 180ms ease;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 700ms ease, transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: opacity, transform;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-delay-1 {
+        transition-delay: 70ms;
+      }
+
+      .reveal-delay-2 {
+        transition-delay: 140ms;
+      }
+
+      .reveal-delay-3 {
+        transition-delay: 210ms;
+      }
+
+      .reveal-delay-4 {
+        transition-delay: 280ms;
+      }
+
+      .reveal-delay-5 {
+        transition-delay: 350ms;
+      }
+
+      @keyframes orbit-spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .link-card:hover {
+        transform: translateY(-2px);
+        border-color: #bca57c;
+      }
+
+      .link-card:focus-visible {
+        transform: translateY(-2px);
+        border-color: rgba(31, 92, 77, 0.38);
+      }
+
+      .link-card strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .footer-card {
+        padding: 34px;
+        margin-top: 18px;
+      }
+
+      .small {
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      .print-note {
+        margin-top: 18px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      @media (max-width: 920px) {
+        .hero {
+          padding: 28px;
+        }
+
+        .hero-orbits {
+          width: 260px;
+          height: 260px;
+          top: auto;
+          right: -30px;
+          bottom: -30px;
+          opacity: 0.72;
+        }
+
+        .hero-grid,
+        .project-header,
+        .project-grid,
+        .grid-two,
+        .scorecard,
+        .links {
+          grid-template-columns: 1fr;
+        }
+
+        .facts {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none !important;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        .page {
+          width: 100%;
+          margin: 0;
+        }
+
+        .hero,
+        .panel,
+        .project,
+        .footer-card {
+          box-shadow: none;
+          backdrop-filter: none;
+          break-inside: avoid;
+        }
+
+        a {
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero reveal is-visible">
+        <div class="hero-orbits" aria-hidden="true">
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-3"></div>
+          <div class="orbit-core"><span>Frontend</span></div>
+        </div>
+        <div class="hero-copy">
+          <div class="eyebrow reveal is-visible">Selected Frontend Work · Staff/Senior Frontend Engineer</div>
+          <h1>Sebastian Favaron</h1>
+          <p class="lead reveal is-visible reveal-delay-1">
+            Frontend / product engineer with 5+ years of experience across SaaS, public websites and complex product work. I focus on turning complexity into clear, polished interfaces that are fast to iterate on.
+          </p>
+        </div>
+        <div class="hero-grid facts">
+          <div class="mini-card reveal is-visible reveal-delay-1">
+            <strong>Fit</strong>
+            <span>Product frontend, strong UI judgment and fast execution.</span>
+          </div>
+          <div class="fact reveal is-visible reveal-delay-2">
+            <strong>Specialty</strong>
+            <span>React, Next.js, TypeScript, B2B SaaS</span>
+          </div>
+          <div class="fact reveal is-visible reveal-delay-3">
+            <strong>Experience</strong>
+            <span>5+ years in frontend / product engineering</span>
+          </div>
+          <div class="fact reveal is-visible reveal-delay-4">
+            <strong>Strengths</strong>
+            <span>Ownership, fast shipping, product and UX judgment</span>
+          </div>
+          <div class="fact reveal is-visible reveal-delay-5">
+            <strong>Contexts</strong>
+            <span>SaaS, web3, admin tools, public surfaces</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects">
+        <article class="project reveal">
+          <div class="project-header">
+            <div>
+               <div class="eyebrow">Current Work</div>
+              <h3>Humand</h3>
+              <p>Core product surfaces for a modular SaaS platform used for internal communication, HR and operations.</p>
+              <div class="tags">
+                <span class="tag">B2B SaaS</span>
+                <span class="tag">Complex product</span>
+                <span class="tag">UX modular</span>
+                <span class="tag">Execution speed</span>
+              </div>
+            </div>
+            <aside class="reveal reveal-delay-1">
+              <span class="kicker">Highlights</span>
+              <ul>
+                 <li>Designed for frequent, day-to-day usage rather than one-off flows.</li>
+                 <li>Balanced dense navigation with fast posting and discovery paths.</li>
+                 <li>Worked across modular product areas with real organizational workflows.</li>
+              </ul>
+            </aside>
+          </div>
+          <div class="project-grid">
+            <div class="media-grid">
+               <figure class="media-card reveal reveal-delay-1">
+                <img src="portfolio-assets/humand-feed.png" alt="Humand feed module" />
+                <figcaption class="media-caption">
+                  <strong>Feed module</strong>
+                  <span class="small">Publishing flow, engagement and reach controls.</span>
+                </figcaption>
+              </figure>
+               <figure class="media-card reveal reveal-delay-2">
+                <img src="portfolio-assets/humand-groups.png" alt="Humand groups module" />
+                <figcaption class="media-caption">
+                  <strong>Groups module</strong>
+                  <span class="small">Groups, structure, permissions and member management.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-header">
+            <div>
+               <div class="eyebrow">Crypto Webapp</div>
+              <h3>POAP Website Redesign</h3>
+              <p>Public website redesign work focused on hierarchy, clarity and brand presentation.</p>
+              <div class="tags">
+                <span class="tag">Public-facing frontend</span>
+                <span class="tag">Redesign</span>
+                <span class="tag">UX iteration</span>
+                <span class="tag">Brand surface</span>
+              </div>
+            </div>
+            <aside class="reveal reveal-delay-1">
+              <span class="kicker">Highlights</span>
+              <ul>
+                 <li>Shipped redesign work on a highly visible public-facing surface.</li>
+                 <li>Improved hierarchy, navigation and the overall reading rhythm.</li>
+                 <li>The archived version here reflects the state I directly worked on.</li>
+              </ul>
+            </aside>
+          </div>
+          <div class="project-grid">
+            <div class="media-grid">
+               <figure class="media-card reveal reveal-delay-1">
+                <video autoplay muted loop playsinline preload="metadata" aria-label="POAP landing experience video">
+                  <source src="portfolio-assets/poap-landing.mp4" type="video/mp4" />
+                </video>
+                <figcaption class="media-caption">
+                  <strong>Landing experience</strong>
+                  <span class="small">Archived version from the period I worked on the site.</span>
+                </figcaption>
+              </figure>
+               <figure class="media-card reveal reveal-delay-2">
+                <video autoplay muted loop playsinline preload="metadata" aria-label="POAP gallery experience video">
+                  <source src="portfolio-assets/poap-gallery.mp4" type="video/mp4" />
+                </video>
+                <figcaption class="media-caption">
+                  <strong>Gallery surface</strong>
+                  <span class="small">Companion product surface within the POAP ecosystem.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="links">
+            <a class="link-card reveal reveal-delay-1" href="https://web.archive.org/web/20230621012901/https://poap.xyz/">
+              <strong>Latest version I worked on</strong>
+              <span class="small">web.archive.org/web/20230621012901/https://poap.xyz/</span>
+            </a>
+            <a class="link-card reveal reveal-delay-2" href="https://github.com/poap-xyz/poap-website">
+              <strong>Public repository</strong>
+              <span class="small">github.com/poap-xyz/poap-website</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-header">
+            <div>
+               <div class="eyebrow">Personal Startup</div>
+              <h3>Ballbox</h3>
+              <p>Recent Next.js / TypeScript project spanning marketing, admin and product-facing surfaces in one app.</p>
+              <div class="tags">
+                <span class="tag">Next.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Admin UX</span>
+                <span class="tag">Multi-surface</span>
+              </div>
+            </div>
+            <aside class="reveal reveal-delay-1">
+              <span class="kicker">Highlights</span>
+              <ul>
+                 <li>Representative public example of current React / Next.js / TypeScript work.</li>
+                 <li>Built across marketing, admin and operational surfaces in one product.</li>
+               </ul>
+             </aside>
+          </div>
+          <div class="links">
+            <a class="link-card reveal reveal-delay-1" href="https://github.com/sebasfavaron/ballbox">
+              <strong>Repository</strong>
+              <span class="small">github.com/sebasfavaron/ballbox</span>
+            </a>
+            <a class="link-card reveal reveal-delay-2" href="https://ballbox.app">
+              <strong>Deploy</strong>
+              <span class="small">ballbox.app</span>
+            </a>
+          </div>
+        </article>
+
+      </section>
+
+      <section class="panel reveal">
+        <h2>Links</h2>
+        <div class="grid-two">
+          <a class="link-card reveal reveal-delay-1" href="https://github.com/sebasfavaron">
+            <strong>GitHub</strong>
+            <span class="small">github.com/sebasfavaron</span>
+          </a>
+          <a class="link-card reveal reveal-delay-2" href="https://www.linkedin.com/in/sebastianfavaron/">
+            <strong>LinkedIn</strong>
+            <span class="small">linkedin.com/in/sebastianfavaron</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+    <script>
+      const revealItems = document.querySelectorAll('.reveal:not(.is-visible)');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+      );
+
+      revealItems.forEach((item) => observer.observe(item));
+    </script>
+  </body>
+  </html>
